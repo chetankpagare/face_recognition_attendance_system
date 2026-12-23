@@ -1,0 +1,6 @@
+@media (max-width: 650px) {
+  .mobile-menu {
+    display: inline-grid;
+    margin-right: 5px;
+  }
+}

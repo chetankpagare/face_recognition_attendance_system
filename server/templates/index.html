@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4">
+  <title>Rollcall | Classroom attendance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='responsive.css') }}">
+</head>
+<body>
+  <main class="login-screen" id="login-view">
+    <div class="login-decoration decoration-one"></div><div class="login-decoration decoration-two"></div>
+    <section class="login-card">
+      <div class="brand login-brand"><div class="brand-mark">◎</div><div><strong>Rollcall</strong><span>CLASSROOM SYSTEM</span></div></div>
+      <div class="login-symbol">⌑</div><div class="section-kicker">ADMIN ACCESS</div><h1>Welcome back.</h1>
+      <p>Sign in to manage your classroom attendance.</p>
+      <form id="login-form"><label class="form-label" for="admin-password">Administrator password</label><input id="admin-password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button class="button button-primary login-submit" type="submit">Sign in <span>→</span></button><p class="form-error hidden" id="login-error"></p></form>
+      <div class="login-security"><span>◇</span> Private attendance data · stored on this device</div>
+    </section><span class="login-footer">LOCAL CLASSROOM ACCESS</span>
+  </main>
+
+  <div class="app-shell hidden" id="app-view">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">◎</div><div><strong>Rollcall</strong><span>CLASSROOM SYSTEM</span></div></div>
+      <div class="school-switcher"><div class="school-avatar">N</div><div><strong>Northfield Academy</strong><span>Grade 8 · Section B</span></div><span class="switch-chevron">⌄</span></div>
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item nav-active" data-section="overview"><span class="nav-icon">▦</span><span>Overview</span></button>
+        <button class="nav-item" data-section="students"><span class="nav-icon">♙</span><span>Students</span><span class="nav-count" id="nav-student-count">0</span></button>
+        <button class="nav-item" data-section="attendance"><span class="nav-icon">▣</span><span>Attendance</span></button>
+      </nav>
+      <div class="sidebar-bottom"><div class="privacy-note"><span>◇</span><div><strong>Local &amp; private</strong><span>Face data stays on this device.</span></div></div><button class="profile-row" id="logout-button"><div class="profile-avatar">AD</div><div><strong>School admin</strong><span>Administrator</span></div><span class="logout-icon">↗</span></button></div>
+    </aside>
+    <main class="workspace">
+      <header class="topbar"><button class="icon-button mobile-menu" id="menu-button" aria-label="Open navigation">☰</button><div class="breadcrumbs"><span>Classroom</span><span class="crumb-slash">/</span><strong id="breadcrumb">Overview</strong></div><div class="topbar-right"><div class="live-dot"><span></span> System online</div><div class="topbar-divider"></div><span class="topbar-date" id="header-date"></span><button class="help-button" id="help-button" title="Privacy and setup information">?</button></div></header>
+      <div class="server-warning hidden" id="server-warning"></div>
+      <section class="page-content page-section" id="section-overview">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span><span id="eyebrow-date"></span></div><h1>Good morning, Admin<span class="heading-period">.</span></h1><p>Here’s what’s happening in your classroom today.</p></div><button class="button button-secondary" data-export><span>↓</span> Export report</button></div>
+        <div class="stats-grid"><article class="stat-card"><div class="stat-top"><span>Enrolled students</span><span class="stat-icon mint">♙</span></div><div class="stat-value" id="stat-students">00</div><div class="stat-detail">In this classroom</div><div class="stat-accent mint"></div></article><article class="stat-card"><div class="stat-top"><span>Present today</span><span class="stat-icon yellow">✓</span></div><div class="stat-value" id="stat-present">00</div><div class="stat-detail" id="stat-absent">0 not checked in</div><div class="stat-accent yellow"></div></article><article class="stat-card"><div class="stat-top"><span>Attendance rate</span><span class="stat-icon blue">◷</span></div><div class="stat-value" id="stat-rate">0%</div><div class="stat-detail">Based on enrolled students</div><div class="stat-accent blue"></div></article><article class="stat-card"><div class="stat-top"><span>Last check-in</span><span class="stat-icon peach">◷</span></div><div class="stat-value stat-time" id="stat-time">--:--</div><div class="stat-detail" id="stat-last">Awaiting first student</div><div class="stat-accent peach"></div></article></div>
+        <div class="overview-grid">
+          <section class="panel camera-panel"><div class="panel-heading"><div><div class="section-kicker">LIVE CHECK-IN</div><h2>Classroom camera</h2></div><span class="status-pill" id="camera-status"><i></i>Camera off</span></div><div class="camera-frame" id="camera-frame"><div class="camera-empty" id="camera-empty"><div class="camera-icon">▧</div><strong>Ready when you are</strong><span>Students are matched against enrolled photos.<br>No video leaves this device.</span><button class="button button-primary" id="start-camera"><span>◉</span> Start camera</button></div><video id="camera-video" autoplay muted playsinline class="hidden"></video><div class="camera-overlay hidden" id="camera-overlay"><i class="camera-corner corner-tl"></i><i class="camera-corner corner-tr"></i><i class="camera-corner corner-bl"></i><i class="camera-corner corner-br"></i><div class="scan-line"></div><span class="camera-live-label"><i></i> LIVE · LOCAL PROCESSING</span><button class="camera-stop" id="stop-camera" title="Stop camera">■</button></div></div><p class="inline-error hidden" id="camera-error"></p><div class="camera-foot"><span>◇ Webcam is only active while scanning</span><span>Auto-check-in enabled</span></div></section>
+          <section class="panel arrivals-panel"><div class="panel-heading"><div><div class="section-kicker" id="arrivals-kicker">TODAY · 0 CHECKED IN</div><h2>Recent arrivals</h2></div><button class="text-button" data-nav="attendance">View all →</button></div><div class="arrival-list" id="arrival-list"></div><div class="arrival-footer"><span><i class="mini-live"></i>UPDATING AUTOMATICALLY</span><button class="icon-button" id="refresh-button" title="Refresh attendance">↻</button></div></section>
+        </div>
+        <section class="panel roster-panel"><div class="panel-heading"><div><div class="section-kicker">CLASS ROSTER</div><h2>Students</h2></div><button class="button button-small button-primary" data-add-student>＋ Add student</button></div><div class="table-scroll" id="overview-roster"></div></section>
+        <p class="prototype-note">⚠ Face matching is an experimental classroom aid. Verify attendance and provide a non-biometric check-in option.</p>
+      </section>
+      <section class="page-content page-section hidden" id="section-students"><div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>ROSTER MANAGEMENT</div><h1>Students<span class="heading-period">.</span></h1><p>Manage student records and enrollment photos.</p></div><button class="button button-primary" data-add-student>＋ Add student</button></div><section class="panel full-roster"><div class="roster-toolbar"><div class="roster-count" id="student-count"></div><label class="search-field"><span>⌕</span><input id="student-search" placeholder="Search name or ID"></label></div><div class="table-scroll" id="student-roster"></div></section><p class="prototype-note">◇ Enrollment photos are stored locally on this computer. Obtain appropriate consent before adding biometric data.</p></section>
+      <section class="page-content page-section hidden" id="section-attendance"><div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>DAILY RECORD</div><h1>Attendance<span class="heading-period">.</span></h1><p id="attendance-date-label"></p></div><button class="button button-secondary" data-export>▤ Download Excel</button></div><div class="attendance-toolbar"><div class="attendance-date">▣ <strong id="attendance-date-display"></strong>⌄</div><button class="text-button" id="attendance-refresh">↻ Refresh</button></div><section class="panel full-roster"><div class="roster-toolbar"><div class="roster-count" id="attendance-count"></div><label class="search-field"><span>⌕</span><input id="attendance-search" placeholder="Search name or ID"></label></div><div class="table-scroll" id="attendance-roster"></div></section><p class="prototype-note">⚠ Review records for accuracy. Manual corrections are available for recognition errors or camera issues.</p></section>
+    </main>
+  </div>
+  <div class="modal-backdrop hidden" id="student-modal"><section class="student-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><header class="dialog-header"><div><div class="section-kicker">STUDENT RECORD</div><h2 id="dialog-title">Add a student</h2></div><button class="icon-button" id="close-dialog" aria-label="Close dialog">×</button></header><form id="student-form"><div class="form-grid"><label class="form-field"><span>Full name</span><input name="name" placeholder="e.g. Maya Chen" required></label><label class="form-field"><span>Student ID</span><input name="roll_number" placeholder="e.g. NF-2041" required></label><label class="form-field form-full"><span>Class or section</span><input name="class_name" value="Grade 8 · Section B" required></label></div><div class="upload-section"><div class="upload-heading"><div><strong>Enrollment photo</strong><span>One clear, front-facing photo in good light.</span></div><span class="optional-label">OPTIONAL</span></div><label class="photo-upload" id="photo-drop"><div class="upload-placeholder" id="photo-placeholder"><span class="upload-icon">♙</span><span>Choose a photo</span><small>JPG or PNG · stored locally</small></div><img class="hidden" id="photo-preview" alt="Selected student photo"><input id="photo-input" type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label><p class="upload-hint">◎ Upload a photo to enable automatic matching. You can add one later.</p></div><label class="consent-check"><input type="checkbox" id="consent-checkbox"><span><strong>Consent confirmed</strong><small>I have appropriate permission to store and process this student’s face image for attendance.</small></span></label><p class="form-error hidden" id="student-error"></p><footer class="dialog-footer"><button type="button" class="button button-secondary" id="cancel-dialog">Cancel</button><button type="submit" class="button button-primary" id="save-student">Add student →</button></footer></form></section></div>
+  <div class="toast hidden" id="toast" role="status"></div>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>
